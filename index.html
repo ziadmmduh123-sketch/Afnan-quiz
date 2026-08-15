@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار الميديا بايينج - أفنان</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .quiz-container {
+      background-color: #1e293b;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 750px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      border: 1px solid #334155;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    .student-info h2 {
+      font-size: 1.3rem;
+      color: #38bdf8;
+    }
+    .timer-box {
+      background: #ef4444;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+    .question-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .question-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #f1f5f9;
+    }
+    .badge {
+      background-color: #3b82f6;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    textarea {
+      width: 100%;
+      height: 70px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      color: #fff;
+      padding: 10px;
+      resize: vertical;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #10b981;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+    }
+    .submit-btn:hover {
+      background-color: #059669;
+    }
+    .alert-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .alert-screen h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+    .failed {
+      color: #ef4444;
+    }
+    .success {
+      color: #10b981;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container" id="quizContainer">
+    <!-- Header -->
+    <div class="header">
+      <div class="student-info">
+        <h2>اختبار Media Buying المتقدم</h2>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">الطالبة: <strong>أفنان</strong></p>
+      </div>
+      <div class="timer-box" id="timer">02:00</div>
+    </div>
+
+    <!-- Questions Form -->
+    <form id="quizForm">
+      <!-- Q1 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="question-title">1. كيف يؤثر معدل التكرار (Frequency) في أداء وتكلفة حملات التوعية مقابل حملات التحويل؟</span>
+          <span class="badge">3 درجات</span>
+        </div>
+        <textarea name="q1" placeholder="اكتب إجابتك هنا..." required></textarea>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="question-title">2. ما هي أفضل طريقة لتحليل نافذة الإسناد (Attribution Window) لفهم مصادر التحويل بدقة؟</span>
+          <span class="badge">3 درجات</span>
+        </div>
+        <textarea name="q2" placeholder="اكتب إجابتك هنا..." required></textarea>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="question-title">3. ما هو الفرق في الأداء بين الاستهداف الواسع (Broad) والجمهور المشابه (Lookalike) خلال مرحلة التعلم؟</span>
+          <span class="badge">درجتان</span>
+        </div>
+        <textarea name="q3" placeholder="اكتب إجابتك هنا..." required></textarea>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="question-title">4. ما الفرق بين الـ CTR العادي (Link Click-Through Rate) والـ CTR All؟</span>
+          <span class="badge">درجتان</span>
+        </div>
+        <textarea name="q4" placeholder="اكتب إجابتك هنا..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">تسليم الاختبار</button>
+    </form>
+  </div>
+
+  <!-- End / Failure Screen -->
+  <div class="quiz-container alert-screen" id="resultScreen">
+    <h1 id="resultTitle"></h1>
+    <p id="resultMessage" style="color: #cbd5e1; font-size: 1.1rem; line-height: 1.6;"></p>
+  </div>
+
+  <script>
+    let timeLeft = 120; // 2 minutes in seconds
+    let isExamFinished = false;
+
+    const timerElement = document.getElementById('timer');
+    const quizContainer = document.getElementById('quizContainer');
+    const resultScreen = document.getElementById('resultScreen');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultMessage = document.getElementById('resultMessage');
+    const form = document.getElementById('quizForm');
+
+    // Timer Countdown
+    const countdown = setInterval(() => {
+      if (isExamFinished) return;
+
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerElement.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        finishExam(false, "انتهى الوقت المحدد للاختبار (دقيقتين). تم إغلاق الاختبار تلقائياً.");
+      }
+      timeLeft--;
+    }, 1000);
+
+    // Anti-Cheat Detection: Page Blur or Visibility Change
+    function handleCheat() {
+      if (isExamFinished) return;
+      finishExam(false, "تم رصد مغادرة نافذة الامتحان أو محاولة التبديل لتبويب آخر لغرض الغش. تم إنهاء الاختبار واعتبار النتيجة: راسب (0 / 10).");
+    }
+
+    window.addEventListener('blur', handleCheat);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        handleCheat();
+      }
+    });
+
+    // Form Submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      finishExam(true, "تم تسليم إجاباتك بنجاح وفي الوقت المحدد. سيتم مراجعة الإجابات وإعلان الدرجة من 10.");
+    });
+
+    // Finish Exam Function
+    function finishExam(success, message) {
+      if (isExamFinished) return;
+      isExamFinished = true;
+      clearInterval(countdown);
+
+      window.removeEventListener('blur', handleCheat);
+
+      quizContainer.style.display = 'none';
+      resultScreen.style.display = 'block';
+
+      if (success) {
+        resultTitle.textContent = "تم التسليم بنجاح!";
+        resultTitle.className = "success";
+      } else {
+        resultTitle.textContent = "تم إنهاء الاختبار (راسب)";
+        resultTitle.className = "failed";
+      }
+      resultMessage.textContent = message;
+    }
+  </script>
+</body>
+          </html>
+          
